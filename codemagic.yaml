@@ -9,9 +9,9 @@ workflows:
     scripts:
       - name: Instalar dependencias y sincronizar Capacitor
         script: |
+          rm -rf node_modules
           npm install
           npx cap sync ios
-      - name: Compilar app sin firma (Release)
         script: |
           xcodebuild \
             -project ios/App/App.xcodeproj \
